@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="uk">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Цикл доби — день, вечір, ніч, ранок</title>
+		<meta
+			name="description"
+			content="Інтерактивний сайт про зміну дня і ночі: 3D-сцена з Сонцем і Місяцем, векторні ілюстрації, порівняння растрових форматів та GIF-анімація повного циклу."
+		/>
+		<meta name="theme-color" content="#eaf2f8" id="meta-theme" />
+		<meta property="og:title" content="Цикл доби — тематичний сайт" />
+		<meta
+			property="og:description"
+			content="Рух Сонця й Місяця, зміна кольору неба, 4 стани доби, формати графіки."
+		/>
+		<meta property="og:type" content="website" />
+		<link rel="icon" href="favicon.ico" sizes="any" />
+		<script>
+			document.documentElement.classList.add('js')
+		</script>
+		<script>
+			// Страховка: якщо модуль не стартував (file://, блокований CDN),
+			// показати контент через 2.5 с, щоб секції не лишались невидимими
+			setTimeout(function () {
+				if (!window.__dobaReady) {
+					document.querySelectorAll('.reveal').forEach(function (el) {
+						el.classList.add('visible')
+					})
+				}
+			}, 2500)
+		</script>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Перейти до змісту</a>
+
+		<header class="site-header">
+			<div class="brand">
+				<img
+					class="logo"
+					src="img/logo.svg"
+					width="36"
+					height="36"
+					alt="Логотип «Цикл доби»"
+				/>
+				<span class="brand-name">Цикл доби</span>
+			</div>
+
+			<button
+				class="nav-burger"
+				type="button"
+				aria-expanded="false"
+				aria-controls="site-nav"
+				aria-label="Відкрити меню"
+			>
+				<span></span><span></span><span></span>
+			</button>
+
+			<nav class="site-nav" id="site-nav" aria-label="Основна навігація">
+				<a href="#hero" class="active">Головна</a>
+				<a href="#about">Про тему</a>
+				<a href="#gallery">Галерея</a>
+				<a href="#raster">Растр</a>
+				<a href="#animation">Анімація</a>
+			</nav>
+
+			<div class="theme-toggle" role="group" aria-label="Перемикач доби">
+				<button type="button" data-mode="day">День</button>
+				<button type="button" data-mode="night">Ніч</button>
+				<button type="button" data-mode="auto" class="active" aria-pressed="true">
+					Авто
+				</button>
+			</div>
+		</header>
+
+		<main id="main">
+			<section id="hero" class="hero" aria-label="Інтерактивна 3D-сцена доби">
+				<canvas id="scene" aria-label="3D-сцена: рух Сонця і Місяця"></canvas>
+				<div class="hero-scrim" aria-hidden="true"></div>
+
+				<div class="hero-overlay">
+					<div class="hero-badge" aria-live="polite">
+						<span class="dot" id="phase-dot" aria-hidden="true"></span>
+						<strong id="clock">12:00</strong>
+						<span id="phase-name">День</span>
+					</div>
+					<h1>Зміна доби: день і ніч</h1>
+					<p>
+						Інтерактивна сцена показує рух Сонця й Місяця небосхилом та
+						пов'язану з ним зміну кольору неба. Той самий параметр часу
+						керує і палітрою всього сайту.
+					</p>
+
+					<div class="time-control">
+						<button
+							id="play-btn"
+							class="play-btn"
+							type="button"
+							aria-pressed="true"
+							aria-label="Призупинити автоматичний цикл"
+							title="Пауза / відтворення"
+						>
+							⏸
+						</button>
+						<label for="time-slider">Час доби</label>
+						<input
+							type="range"
+							id="time-slider"
+							min="0"
+							max="1000"
+							value="250"
+							step="1"
+							aria-describedby="time-label"
+						/>
+						<span id="time-label">День · 12:00</span>
+						<label class="speed" title="Швидкість автоматичного циклу">
+							<span class="visually-hidden">Швидкість циклу</span>
+							<select id="speed-select" aria-label="Швидкість циклу">
+								<option value="120">0.5×</option>
+								<option value="60" selected>1×</option>
+								<option value="30">2×</option>
+								<option value="15">4×</option>
+							</select>
+						</label>
+					</div>
+					<p class="hero-hint">
+						Тягніть повзунок, щоб зупинити авто-цикл і розглянути окремий
+						момент. Кнопки «День / Ніч / Авто» — у шапці.
+					</p>
+				</div>
+			</section>
+
+			<section id="about" class="about reveal">
+				<h2>Чому саме доба</h2>
+				<p>
+					Зміна дня і ночі — явище, з яким людина стикається щодня, тому воно
+					зручне як наскрізна тема для веб-сайту: дає природний привід говорити
+					про колір, освітлення й контраст, а також є зручним сюжетом для
+					побудови графічної сцени з рухомими об'єктами.
+				</p>
+				<p>
+					Кольорова палітра сайту побудована на чотирьох станах доби — ранок,
+					день, вечір і ніч — і повторює ту саму логіку, що керує тривимірною
+					сценою вище: обидва елементи узгоджені одним параметром часу.
+				</p>
+				<ul class="stats">
+					<li><strong>4</strong><span>стани доби</span></li>
+					<li><strong>36</strong><span>кадрів у GIF</span></li>
+					<li><strong>~300</strong><span>зір у сцені</span></li>
+					<li><strong>60&nbsp;с</strong><span>повний цикл (1×)</span></li>
+				</ul>
+			</section>
+
+			<section id="gallery" class="gallery reveal">
+				<h2>Чотири стани доби</h2>
+				<p>
+					Статичні ілюстрації виконані у векторному форматі SVG за спільною
+					композицією. Натисніть на картку, щоб переглянути збільшене
+					зображення.
+				</p>
+				<div class="gallery-grid">
+					<figure class="card">
+						<button
+							class="card-zoom"
+							type="button"
+							data-full="img/morning.svg"
+							data-title="Ранок"
+							aria-label="Збільшити: Ранок"
+						>
+							<img
+								src="img/morning.svg"
+								width="340"
+								height="260"
+								loading="lazy"
+								alt="Ілюстрація «Ранок»: сонце сходить над пагорбами"
+							/>
+						</button>
+						<figcaption>
+							<h3>Ранок · 06:00</h3>
+							<p>
+								Сонце сходить, небо переходить від синього до теплих відтінків.
+							</p>
+						</figcaption>
+					</figure>
+					<figure class="card">
+						<button
+							class="card-zoom"
+							type="button"
+							data-full="img/day.svg"
+							data-title="День"
+							aria-label="Збільшити: День"
+						>
+							<img
+								src="img/day.svg"
+								width="340"
+								height="260"
+								loading="lazy"
+								alt="Ілюстрація «День»: сонце високо в блакитному небі"
+							/>
+						</button>
+						<figcaption>
+							<h3>День · 12:00</h3>
+							<p>Найяскравіше освітлення, найвищий контраст кольорів.</p>
+						</figcaption>
+					</figure>
+					<figure class="card">
+						<button
+							class="card-zoom"
+							type="button"
+							data-full="img/evening.svg"
+							data-title="Вечір"
+							aria-label="Збільшити: Вечір"
+						>
+							<img
+								src="img/evening.svg"
+								width="340"
+								height="260"
+								loading="lazy"
+								alt="Ілюстрація «Вечір»: захід сонця, з'являються перші зорі"
+							/>
+						</button>
+						<figcaption>
+							<h3>Вечір · 18:00</h3>
+							<p>
+								Тепла гама заходу сонця, небо темнішає, з'являються перші зорі.
+							</p>
+						</figcaption>
+					</figure>
+					<figure class="card">
+						<button
+							class="card-zoom"
+							type="button"
+							data-full="img/night.svg"
+							data-title="Ніч"
+							aria-label="Збільшити: Ніч"
+						>
+							<img
+								src="img/night.svg"
+								width="340"
+								height="260"
+								loading="lazy"
+								alt="Ілюстрація «Ніч»: серп місяця та зоряне небо"
+							/>
+						</button>
+						<figcaption>
+							<h3>Ніч · 00:00</h3>
+							<p>Холодні тони, на небі з'являються місяць і зорі.</p>
+						</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section id="raster" class="raster reveal">
+				<h2>Растрова графіка: порівняння форматів</h2>
+				<p>
+					Один і той самий кадр «День» збережено в різних растрових форматах.
+					Порівняйте розмір файлів і якість: JPEG добре стискає фото-подібні
+					градієнти, PNG — без втрат, WebP — найкомпактніший, а PNG-8
+					(256 кольорів) дає смуги на градієнті неба.
+				</p>
+				<div class="raster-grid">
+					<figure class="card">
+						<img
+							src="img/raster/day.png"
+							width="340"
+							height="260"
+							loading="lazy"
+							alt="День у форматі PNG без втрат"
+						/>
+						<figcaption>
+							<h3>PNG <span class="tag">без втрат</span></h3>
+							<p>~11 КБ · чіткі краї, великий розмір</p>
+						</figcaption>
+					</figure>
+					<figure class="card">
+						<img
+							src="img/raster/day-q80.jpg"
+							width="340"
+							height="260"
+							loading="lazy"
+							alt="День у форматі JPEG якість 80"
+						/>
+						<figcaption>
+							<h3>JPG q80 <span class="tag">рекомендовано</span></h3>
+							<p>~12 КБ · баланс розміру і якості</p>
+						</figcaption>
+					</figure>
+					<figure class="card">
+						<img
+							src="img/raster/day-q40.jpg"
+							width="340"
+							height="260"
+							loading="lazy"
+							alt="День у форматі JPEG якість 40"
+						/>
+						<figcaption>
+							<h3>JPG q40 <span class="tag">втрати видно</span></h3>
+							<p>~8 КБ · артефакти на градієнті</p>
+						</figcaption>
+					</figure>
+					<figure class="card">
+						<img
+							src="img/raster/day.webp"
+							width="340"
+							height="260"
+							loading="lazy"
+							alt="День у форматі WebP"
+						/>
+						<figcaption>
+							<h3>WebP <span class="tag">найкраще</span></h3>
+							<p>~4 КБ · найменший розмір за тієї ж якості</p>
+						</figcaption>
+					</figure>
+					<figure class="card">
+						<img
+							src="img/raster/day-p8.png"
+							width="340"
+							height="260"
+							loading="lazy"
+							alt="День у форматі PNG-8 з 256 кольорами"
+						/>
+						<figcaption>
+							<h3>PNG-8 <span class="tag">256 кольорів</span></h3>
+							<p>~3 КБ · смуги (бендинг) на небі</p>
+						</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section id="animation" class="animation reveal">
+				<h2>Повний цикл доби</h2>
+				<p>
+					Анімоване зображення у форматі GIF складається з 36 кадрів і показує
+					повний оберт: схід Сонця, день, захід та ніч із Місяцем і зорями.
+				</p>
+				<figure class="anim-figure">
+					<img
+						src="img/cycle.gif"
+						width="680"
+						height="520"
+						loading="lazy"
+						alt="GIF-анімація повного циклу зміни дня і ночі"
+					/>
+					<figcaption>
+						cycle.gif · 36 кадрів · зациклено.
+						Для вебу краще відео (MP4/WebM) або canvas — GIF важкий
+						і обмежений 256 кольорами.
+					</figcaption>
+				</figure>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<p>
+				Курсова робота з дисципліни «Комп'ютерна графіка» — тема «Цикл доби»
+				· <span id="year">2026</span>
+			</p>
+			<p class="footer-note">
+				3D-сцена: Three.js · Ілюстрації: SVG · Растр: PNG / JPG / WebP ·
+				Анімація: GIF
+			</p>
+		</footer>
+
+		<dialog class="lightbox" id="lightbox" aria-label="Перегляд зображення">
+			<form method="dialog" class="lightbox-inner">
+				<p class="lightbox-title" id="lightbox-title">Перегляд</p>
+				<img id="lightbox-img" src="img/day.svg" alt="" />
+				<button class="lightbox-close" value="close" aria-label="Закрити">
+					Закрити ✕
+				</button>
+			</form>
+		</dialog>
+
+		<button id="to-top" class="to-top" type="button" aria-label="Догори" hidden>
+			↑
+		</button>
+
+		<script type="module" src="js/script.js?v=4"></script>
+	</body>
+</html>

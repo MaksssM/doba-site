@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260">
+  <title>День</title>
+  <defs>
+    <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4fa3e3"/>
+      <stop offset="100%" stop-color="#bfe3fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="260" fill="url(#sky-day)"/>
+  <circle cx="210" cy="70" r="30" fill="#ffd257"/>
+  <path d="M0 175 Q 70 137 140 175 T 340 161 L 340 260 L 0 260 Z" fill="#2b5138"/>
+  <path d="M0 203 Q 110 171 220 201 T 340 193 L 340 260 L 0 260 Z" fill="#3a6b4a"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260">
+  <title>Ранок</title>
+  <defs>
+    <linearGradient id="sky-morning" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ea6d8"/>
+      <stop offset="100%" stop-color="#f7cfa0"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="260" fill="url(#sky-morning)"/>
+  <circle cx="150" cy="168" r="26" fill="#f5a742"/>
+  <path d="M0 175 Q 70 137 140 175 T 340 161 L 340 260 L 0 260 Z" fill="#20362a"/>
+  <path d="M0 203 Q 110 171 220 201 T 340 193 L 340 260 L 0 260 Z" fill="#2d4a3a"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260">
+  <title>Вечір</title>
+  <defs>
+    <linearGradient id="sky-evening" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a4a7d"/>
+      <stop offset="100%" stop-color="#e8814f"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="260" fill="url(#sky-evening)"/>
+  <circle cx="250" cy="40" r="1.6" fill="#ffffff" opacity="0.85"/>
+  <circle cx="290" cy="70" r="1.6" fill="#ffffff" opacity="0.85"/>
+  <circle cx="215" cy="35" r="1.6" fill="#ffffff" opacity="0.85"/>
+  <circle cx="95" cy="158" r="28" fill="#e5532b"/>
+  <path d="M0 175 Q 70 137 140 175 T 340 161 L 340 260 L 0 260 Z" fill="#262630"/>
+  <path d="M0 203 Q 110 171 220 201 T 340 193 L 340 260 L 0 260 Z" fill="#33333f"/>
+</svg>
